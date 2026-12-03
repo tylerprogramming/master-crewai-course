@@ -9,7 +9,7 @@ appdirs==1.4.4
 asgiref==3.8.1
 asttokens==2.4.1
 attrs==24.2.0
-auth0-python==4.7.2
+auth0-python==4.13.0
 backoff==2.2.1
 bcrypt==4.2.0
 beautifulsoup4==4.12.3
@@ -17,7 +17,7 @@ blinker==1.9.0
 build==1.2.2.post1
 cachetools==5.5.0
 certifi==2026.10.23
-cffi==1.17.1
+cffi==2.0.0
 charset-normalizer==3.4.0
 chroma-hnswlib==0.7.6
 chromadb==0.5.18
@@ -26,7 +26,7 @@ cohere==5.11.3
 coloredlogs==15.0.1
 crewai==0.83.0
 crewai-tools==0.14.0
-cryptography==43.0.3
+cryptography==50.0.2
 dataclasses-json==0.6.7
 decorator==5.1.1
 Deprecated==1.2.14
