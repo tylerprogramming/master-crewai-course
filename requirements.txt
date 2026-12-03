@@ -9,7 +9,7 @@ appdirs==1.4.4
 asgiref==3.8.1
 asttokens==2.4.1
 attrs==24.2.0
-auth0-python==4.7.2
+auth0-python==4.13.0
 backoff==2.2.1
 bcrypt==4.2.0
 beautifulsoup4==4.12.3
