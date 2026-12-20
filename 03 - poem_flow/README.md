@@ -1,56 +1,49 @@
-# {{crew_name}} Crew
+# Poem Flow
 
-Welcome to the {{crew_name}} Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+A small [crewAI](https://crewai.com) Flow. It picks a random sentence count from 1 to 5, asks a one-agent crew to write a light-hearted poem about crewAI with that many sentences, and saves the result to `poem.txt` in the folder you run it from. The `poem.txt` in this folder is a sample run.
 
-## Installation
+## How it works
 
-Ensure you have Python >=3.10 <=3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+`src/poem_flow/main.py` defines `PoemFlow` with three steps:
 
-First, if you haven't already, install uv:
+1. `generate_sentence_count` sets `sentence_count` to a random number from 1 to 5.
+2. `generate_poem` runs `PoemCrew` with `{"sentence_count": ...}` as input.
+3. `save_poem` writes the poem to `poem.txt`.
 
-```bash
-pip install uv
-```
+The crew lives in `src/poem_flow/crews/poem_crew/`:
 
-Next, navigate to your project directory and install the dependencies:
+- `poem_crew.py`: one agent (`poem_writer`) and one task (`write_poem`), run sequentially.
+- `config/agents.yaml` and `config/tasks.yaml`: the agent's role and the task prompt. Both use `{sentence_count}`.
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
+`src/poem_flow/tools/custom_tool.py` is the crewAI template's example tool; no agent loads it.
 
-### Customizing
+## Setup
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+Python 3.10 to 3.13, with either of these:
 
-- Modify `src/poem_flow/config/agents.yaml` to define your agents
-- Modify `src/poem_flow/config/tasks.yaml` to define your tasks
-- Modify `src/poem_flow/crew.py` to add your own logic, tools and specific args
-- Modify `src/poem_flow/main.py` to add custom inputs for your agents and tasks
+- the course environment from the [repo README](../README.md): `pip install -r requirements.txt` at the repo root (crewAI 0.83.0), or
+- this folder's own lock: `uv sync` inside `03 - poem_flow` (crewAI 0.79.4).
 
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+Then create the `.env`:
 
 ```bash
-crewai run
+cd "03 - poem_flow"
+cp .env.example .env
 ```
 
-This command initializes the poem-flow Crew, assembling the agents and assigning them tasks as defined in your configuration.
+Set `OPENAI_API_KEY` in `.env`. `MODEL` picks the agent's model: this crewAI version reads `OPENAI_MODEL_NAME`, then `MODEL`, and falls back to `gpt-4o-mini`.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+`.env.example` ships `MODEL=gpt-4o`. OpenAI shuts down `gpt-4o` and `gpt-4o-mini` on 2027-01-14 ([deprecations](https://developers.openai.com/api/docs/deprecations)). After that date `MODEL` has to name a model your key can still call, and newer models have not been tested with the crewAI 0.x version this folder pins.
 
-## Understanding Your Crew
+## Run
 
-The poem-flow Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+From the `03 - poem_flow` folder:
 
-## Support
+```bash
+python src/poem_flow/main.py          # course environment
+uv run python src/poem_flow/main.py   # after uv sync
+```
 
-For support, questions, or feedback regarding the {{crew_name}} Crew or crewAI.
+The poem prints to the terminal and is saved to `poem.txt`.
 
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
-
-Let's create wonders together with the power and simplicity of crewAI.
+Do not use `crewai run` here. `main.py` imports the crew as `from crews.poem_crew.poem_crew import PoemCrew`, which only resolves when `src/poem_flow` is the script's own folder. `crewai run` on crewAI 0.79 and 0.83 calls `uv run run_crew`, a script this `pyproject.toml` does not define, and `uv run kickoff` stops with `ModuleNotFoundError: No module named 'crews'`.
