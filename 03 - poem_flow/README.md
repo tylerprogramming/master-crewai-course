@@ -1,56 +1,18 @@
-# {{crew_name}} Crew
+# Poem Flow
 
-Welcome to the {{crew_name}} Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+A small [crewAI](https://crewai.com) Flow. It picks a random sentence count from 1 to 5, asks a one-agent crew to write a light-hearted poem about crewAI with that many sentences, and saves the result to `poem.txt` in the folder you run it from. The `poem.txt` in this folder is a sample run.
 
-## Installation
+## How it works
 
-Ensure you have Python >=3.10 <=3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+`src/poem_flow/main.py` defines `PoemFlow` with three steps:
 
-First, if you haven't already, install uv:
+1. `generate_sentence_count` sets `sentence_count` to a random number from 1 to 5.
+2. `generate_poem` runs `PoemCrew` with `{"sentence_count": ...}` as input.
+3. `save_poem` writes the poem to `poem.txt`.
 
-```bash
-pip install uv
-```
+The crew lives in `src/poem_flow/crews/poem_crew/`:
 
-Next, navigate to your project directory and install the dependencies:
+- `poem_crew.py`: one agent (`poem_writer`) and one task (`write_poem`), run sequentially.
+- `config/agents.yaml` and `config/tasks.yaml`: the agent's role and the task prompt. Both use `{sentence_count}`.
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-
-### Customizing
-
-**Add your `OPENAI_API_KEY` into the `.env` file**
-
-- Modify `src/poem_flow/config/agents.yaml` to define your agents
-- Modify `src/poem_flow/config/tasks.yaml` to define your tasks
-- Modify `src/poem_flow/crew.py` to add your own logic, tools and specific args
-- Modify `src/poem_flow/main.py` to add custom inputs for your agents and tasks
-
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
-
-```bash
-crewai run
-```
-
-This command initializes the poem-flow Crew, assembling the agents and assigning them tasks as defined in your configuration.
-
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
-
-## Understanding Your Crew
-
-The poem-flow Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
-
-## Support
-
-For support, questions, or feedback regarding the {{crew_name}} Crew or crewAI.
-
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
-
-Let's create wonders together with the power and simplicity of crewAI.
+`src/poem_flow/tools/custom_tool.py` is the crewAI template's example tool; no agent loads it.
